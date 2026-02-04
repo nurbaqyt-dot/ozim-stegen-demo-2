@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header style="display: flex; justify-content: space-between">
+      <div class="left">
+        <h1>Google Fonts</h1>
+      </div>
+      <div style="display: flex; gap: 20px" class="right">
+        <h3>About us</h3>
+        <h3>Catalog</h3>
+        <h3>Matalog</h3>
+        <h3>Patalok</h3>
+      </div>
+    </header>
+    <div
+      class="main"
+      style="
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid;
+        border-radius: 20px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-bottom: 10px;
+        padding-top: 10px;
+      "
+    >
+      <div class="">Fonts</div>
+      <div class="">
+        <input
+          class="inp1"
+          style="border: none"
+          type="text"
+          placeholder="write something..."
+        />
+      </div>
+      <div class="">
+        <input
+          class="inp2"
+          style="border: none"
+          type="text"
+          placeholder="write a size..."
+        />
+        <button>Size click</button>
+      </div>
+      <div style="display: flex; gap: 20px" class="">
+        <div
+          style="
+            height: 20px;
+            width: 20px;
+            border: 1px solid;
+            border-radius: 10px;
+            background-color: white;
+          "
+          class="lightmode"
+        ></div>
+        <div
+          style="
+            height: 20px;
+            width: 20px;
+            border: 1px solid;
+            border-radius: 10px;
+            background-color: black;
+          "
+          class="darkmode"
+        ></div>
+      </div>
+      <div class="rearrange">rearrange</div>
+      <div class="reload">reload</div>
+    </div>
+    <div
+      class="allFonts"
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: 100px;
+      "
+    >
+      <div style="display: flex; gap: 100px" class="topFont">
+        <div class="card">
+          <hr />
+          <h1>Roboto</h1>
+          <h2>Cristiano Ronaldo</h2>
+          <p>Font</p>
+          <hr />
+        </div>
+        <div class="card">
+          <hr />
+          <h1>Roboto</h1>
+          <h2>Cristiano Ronaldo</h2>
+          <p>Font</p>
+          <hr />
+        </div>
+        <div class="card">
+          <hr />
+          <h1>Roboto</h1>
+          <h2>Cristiano Ronaldo</h2>
+          <p>Font</p>
+          <hr />
+        </div>
+      </div>
+      <div style="display: flex; gap: 100px" class="bottomFont">
+        <div class="card">
+          <hr />
+          <h1>Roboto</h1>
+          <h2>Cristiano Ronaldo</h2>
+          <p>Font</p>
+          <hr />
+        </div>
+        <div class="card">
+          <hr />
+          <h1>Roboto</h1>
+          <h2>Cristiano Ronaldo</h2>
+          <p>Font</p>
+          <hr />
+        </div>
+        <div class="card">
+          <hr />
+          <h1>Roboto</h1>
+          <h2>Cristiano Ronaldo</h2>
+          <p>Font</p>
+          <hr />
+        </div>
+      </div>
+    </div>
+    <script>
+      let paragraphs = document.querySelectorAll("p");
+      let input = document.querySelector(".inp1");
+      let sizeInput = document.querySelector(".inp2");
+      let sizebtn = document.querySelector("button");
+      let reArrange = document.querySelector(".rearrange");
+      let topFont = document.querySelector(".topFont");
+      let bottomFont = document.querySelector(".bottomFont");
+      let reload = document.querySelector(".reload");
+      let fonts = [
+        "Courier",
+        "Georgia",
+        "Arial",
+        "Cambria",
+        "Verdana",
+        "Impact",
+      ];
+
+      reload.addEventListener("click", function () {
+        window.location.reload();
+      });
+
+      reArrange.addEventListener("click", function () {
+        topFont.style.display = "flex";
+        topFont.style.flexDirection = "column";
+        bottomFont.style.display = "flex";
+        bottomFont.style.flexDirection = "column";
+      });
+
+      let light = document.querySelector(".lightmode");
+      let dark = document.querySelector(".darkmode");
+      let body = document.querySelector("body");
+
+      light.addEventListener("click", function () {
+        body.style.backgroundColor = "white";
+        body.style.color = "black";
+      });
+      dark.addEventListener("click", function () {
+        body.style.backgroundColor = "black";
+        body.style.color = "white";
+      });
+
+      input.addEventListener("input", function () {
+        for (let i = 0; i < paragraphs.length; i++) {
+          paragraphs[i].textContent = input.value;
+        }
+        for (let i = 0; i < fonts.length; i++) {
+          paragraphs[i].style.fontFamily = fonts[i];
+        }
+      });
+
+      sizebtn.addEventListener("click", function () {
+        for (let i = 0; i < paragraphs.length; i++) {
+          paragraphs[i].style.fontSize = sizeInput.value;
+        }
+      });
+    </script>
+  </body>
+</html>
